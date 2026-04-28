@@ -1,0 +1,43 @@
+@model IEnumerable<EventModel>
+
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2>Events</h2>
+<div style="margin:10px">
+    @Html.ActionLink("Add new event", "AddEvent", new { }, new { @class = "btn btn-info" })
+</div>
+<table class="table">
+    <thead>
+    <tr>
+        <td>Id</td>
+        <td>Ime</td>
+        <td>Lokacija</td>
+        <td>Akcija</td>
+    </tr>
+    </thead>
+    <tbody>
+    @{
+        foreach (var tmp in Model)
+        {
+            <tr>
+                <td>
+                    @tmp.Id
+                </td>
+                <td>
+                    @tmp.Ime
+                </td>
+                <td>
+                    @tmp.Lokacija
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "EditEvent", new { id = tmp.Id }, new { @class = "btn btn-info", style = "width: 85%" })
+                    @Html.ActionLink("Delete", "DeleteEvent", new { id = tmp.Id }, new { @class = "btn btn-danger", style = "width:85%" })
+                </td>
+            </tr>
+        }
+    }
+    </tbody>
+</table>

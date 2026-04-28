@@ -1,0 +1,30 @@
+@model EventModel
+
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2>Add new event</h2>
+
+@using (Html.BeginForm("AddEvent", "Event"))
+{
+    //Ime
+    <div>
+        @Html.LabelFor(eventModel => eventModel.Ime)
+        @Html.TextBoxFor(eventModel => eventModel.Ime)
+        @Html.ValidationMessageFor(eventModel => eventModel.Ime)
+    </div>
+    
+    //Lokacija
+    <div>
+        @Html.LabelFor(eventModel => eventModel.Lokacija)
+        @Html.TextBoxFor(eventModel  => eventModel.Lokacija )
+        @Html.ValidationMessageFor(eventModel => eventModel.Lokacija)
+    </div>
+    
+    <input value="Submit" type="submit" class="btn btn-default" />
+    
+    @Html.ActionLink("Back", "EventList", new { },new { @class= "btn btn-default" })
+    
+}

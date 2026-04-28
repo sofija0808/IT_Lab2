@@ -1,0 +1,38 @@
+@model EventModel
+
+@{
+    ViewBag.Title = "title";
+    Layout = "_Layout";
+}
+
+<h2>Edit event</h2>
+
+@using (Html.BeginForm("EditEvent", "Event"))
+{
+    
+    //Id
+    <div>
+        @Html.LabelFor(eventModel => eventModel.Id)
+        @Html.TextBoxFor(eventModel => eventModel.Id, new { disabled = true})
+        @Html.ValidationMessageFor(eventModel => eventModel.Id)
+    </div>
+    
+    //Ime
+    <div>
+        @Html.LabelFor(eventModel => eventModel.Ime)
+        @Html.TextBoxFor(eventModel => eventModel.Ime)
+        @Html.ValidationMessageFor(eventModel => eventModel.Ime)
+    </div>
+    
+    //Lokacija
+    <div>
+        @Html.LabelFor(eventModel => eventModel.Lokacija)
+        @Html.TextBoxFor(eventModel  => eventModel.Lokacija )
+        @Html.ValidationMessageFor(eventModel => eventModel.Lokacija)
+    </div>
+    
+    <input value="Submit" type="submit" class="btn btn-default" />
+    
+    @Html.ActionLink("Back", "EventList", new { },new { @class= "btn btn-default" })
+    
+}
